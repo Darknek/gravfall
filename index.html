@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Gravfall — Yerçekimli Blok Bulmaca</title>
+    <meta name="description" content="Gravfall: yerçekimi, ağır bloklar ve zincirleme çökmeyle oynanan tek elle blok bulmaca. Android için ücretsiz." />
+    <meta name="theme-color" content="#070b18" />
+    <link rel="icon" type="image/svg+xml" href="icon.svg" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #070b18;
+        --card: #111a36;
+        --line: rgba(150, 175, 255, 0.16);
+        --text: #eef2ff;
+        --muted: #9aa6cc;
+        --accent: #3fa2ff;
+        --gold: #ffcf4a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font: 16px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        color: var(--text);
+        background: radial-gradient(ellipse at 50% 0%, #17285c 0%, var(--bg) 60%) fixed, var(--bg);
+      }
+      main {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 48px 20px 40px;
+        text-align: center;
+      }
+      .icon {
+        width: 128px;
+        height: 128px;
+        border-radius: 28px;
+        box-shadow: 0 18px 50px rgba(63, 162, 255, 0.35);
+      }
+      h1 {
+        margin: 22px 0 4px;
+        font-size: clamp(36px, 10vw, 52px);
+        font-weight: 900;
+        letter-spacing: 2px;
+      }
+      h1 span {
+        color: var(--gold);
+      }
+      .tag {
+        margin: 0 0 28px;
+        color: var(--muted);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 16px 28px;
+        border-radius: 16px;
+        background: linear-gradient(180deg, #ffd96a, #ffb02e);
+        color: #2a1a00;
+        font-weight: 850;
+        font-size: 18px;
+        text-decoration: none;
+        box-shadow: 0 10px 28px rgba(255, 176, 46, 0.35);
+      }
+      .btn:active {
+        transform: translateY(1px);
+      }
+      .ver {
+        margin: 10px 0 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .card {
+        margin: 32px 0 0;
+        padding: 18px 20px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--card);
+        text-align: left;
+      }
+      .card h2 {
+        margin: 0 0 8px;
+        font-size: 17px;
+      }
+      .card ol,
+      .card ul {
+        margin: 0;
+        padding-left: 20px;
+        color: #c5cdec;
+      }
+      .card li {
+        margin: 4px 0;
+      }
+      footer {
+        margin-top: 32px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      footer a {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img class="icon" src="icon-512.png" width="128" height="128" alt="Gravfall ikonu" />
+      <h1>GRAV<span>FALL</span></h1>
+      <p class="tag">Yerleştir → Patlat → Çöktür → Zincirle<br />Yerçekimli, tek elle oynanan blok bulmaca</p>
+
+      <a class="btn" href="https://github.com/Darknek/gravfall/releases/latest/download/Gravfall.apk">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z" /></svg>
+        Android APK indir
+      </a>
+      <p class="ver">Ücretsiz · internet izni yok · kişisel veri toplamaz</p>
+
+      <section class="card">
+        <h2>Nasıl kurulur?</h2>
+        <ol>
+          <li>Telefonda yukarıdaki düğmeye dokunup <b>Gravfall.apk</b> dosyasını indir.</li>
+          <li>İndirilen dosyayı aç. Telefon "bilinmeyen kaynaklardan yükleme" izni isterse ver.</li>
+          <li>Play Protect uyarısı çıkarsa <b>"Yine de yükle"</b> de. Güncellemeler eskisinin üzerine kurulur, oyun verilerin korunur.</li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <h2>Oyunda neler var?</h2>
+        <ul>
+          <li>Desteksiz kalan bloklar düşer, yeni satır dolarsa zincir başlar: x2, x3…</li>
+          <li>Metal ve taş bloklar, bomba, başarımlar ve temalar</li>
+          <li>Kolay / Normal / Zor · Türkçe, English, Русский</li>
+        </ul>
+      </section>
+
+      <footer>
+        <a href="privacy.html">Gizlilik Politikası / Privacy Policy</a> · Hata bildirimi: Instagram
+        <a href="https://instagram.com/suleymanaskeroglu" rel="noopener">@suleymanaskeroglu</a>
+      </footer>
+    </main>
+  </body>
+</html>
