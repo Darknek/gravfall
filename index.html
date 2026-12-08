@@ -69,6 +69,17 @@
       .btn:active {
         transform: translateY(1px);
       }
+      .actions {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+      .btn-play {
+        background: linear-gradient(180deg, #4f95ff, #2563eb);
+        color: #fff;
+        box-shadow: 0 10px 28px rgba(37, 99, 235, 0.35);
+      }
       .ver {
         margin: 10px 0 0;
         font-size: 13px;
@@ -111,10 +122,16 @@
       <h1>GRAV<span>FALL</span></h1>
       <p class="tag">Yerleştir → Patlat → Çöktür → Zincirle<br />Yerçekimli, tek elle oynanan blok bulmaca</p>
 
+      <div class="actions">
       <a class="btn" href="https://github.com/Darknek/gravfall/releases/latest/download/Gravfall.apk">
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z" /></svg>
         Android APK indir
       </a>
+        <a class="btn btn-play" href="play/">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14z" /></svg>
+          Tarayıcıda oyna
+        </a>
+      </div>
       <p class="ver">Ücretsiz · internet izni yok · kişisel veri toplamaz</p>
 
       <section class="card">
@@ -123,6 +140,15 @@
           <li>Telefonda yukarıdaki düğmeye dokunup <b>Gravfall.apk</b> dosyasını indir.</li>
           <li>İndirilen dosyayı aç. Telefon "bilinmeyen kaynaklardan yükleme" izni isterse ver.</li>
           <li>Play Protect uyarısı çıkarsa <b>"Yine de yükle"</b> de. Güncellemeler eskisinin üzerine kurulur, oyun verilerin korunur.</li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <h2>iPhone'da veya bilgisayarda</h2>
+        <ol>
+          <li><b>Tarayıcıda oyna</b> düğmesine dokun; oyun kurulum gerektirmeden açılır.</li>
+          <li>iPhone'da tam ekran için Safari'de <b>Paylaş → Ana Ekrana Ekle</b>.</li>
+          <li>Ana ekrana eklemezsen Safari, 7 gün açılmayan sitenin verilerini (rekorlar) silebilir.</li>
         </ol>
       </section>
 

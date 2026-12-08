@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#070b18" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="description" content="Gravfall: yerçekimi, ağır bloklar ve zincirleme çökmeyle oynanan tek elle blok bulmaca." />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>Gravfall — Yerçekimli Blok Bulmaca</title>
+    <script type="module" crossorigin src="./assets/index-BHULhLXF.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DjW7Xq1m.css">
+  </head>
+  <body>
+    <!-- Paylaşılan ikonlar -->
+    <!-- Çizim ayarları öznitelik olarak verilir: <use> kopyalarına CSS sınıf kuralları güvenilir biçimde ulaşmaz. -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-crown" viewBox="0 0 24 24"><path fill="currentColor" d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" /></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9z" /><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" /></g></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9z" /><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5l5 5M21 9.5l-5 5" /></g></symbol>
+      <symbol id="i-music" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13" /><circle cx="6.5" cy="18" r="2.5" fill="currentColor" /><circle cx="17.5" cy="16" r="2.5" fill="currentColor" /></g></symbol>
+      <symbol id="i-music-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13" /><circle cx="6.5" cy="18" r="2.5" fill="currentColor" /><circle cx="17.5" cy="16" r="2.5" fill="currentColor" /><path d="M3 3l18 18" /></g></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 6v12M15 6v12" /></g></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5" /><path d="M4 9h10a6 6 0 0 1 0 12h-3" /></g></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 2L4 14h7l-1.5 8L20 10h-7z" /></symbol>
+      <symbol id="i-reroll" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 3v4h4" /><path d="M4 13a8 8 0 0 0 14.6 4.5M20 21v-4h-4" /></g></symbol>
+      <symbol id="i-vibrate" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="4" width="8" height="16" rx="2" /><path d="M4 9v6M20 9v6" /></g></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3" /></g></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></g></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6" /></g></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6" /></g></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z" /></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z" /></g></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path fill="currentColor" d="M7 3h10v2h3v3a4 4 0 0 1-4.2 4A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.2 12 4 4 0 0 1 4 8V5h3zm-1 4v1a2 2 0 0 0 1.2 1.8C7.1 9.2 7 8.6 7 8V7zm12 0h-1v1c0 .6-.1 1.2-.2 1.8A2 2 0 0 0 18 8z" /></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M7 16v-4M12 16V6M17 16v-7" /></g></symbol>
+      <symbol id="i-palette" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18c1.1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3zM7 12.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm4.5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" /></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><path fill="currentColor" d="M6 10V8a6 6 0 1 1 12 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h8V8a4 4 0 1 0-8 0zm4 3.5a1.75 1.75 0 0 0-1 3.2V18h2v-1.3a1.75 1.75 0 0 0-1-3.2z" /></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></g></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" /></g></symbol>
+      <symbol id="i-bug" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7.5" y="7" width="9" height="13" rx="4.5" /><path d="M9 7.5a3 3 0 0 1 6 0M12 11v9M4 9l3.5 2M20 9l-3.5 2M3.5 14.5h4M20.5 14.5h-4M4.5 20l3.3-2.4M19.5 20l-3.3-2.4" /></g></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8zM19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9z" /></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></g></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V6a2 2 0 0 1 2-2h9" /></g></symbol>
+      <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" /></g></symbol>
+      <symbol id="i-bomb" viewBox="0 0 24 24"><circle cx="10.5" cy="14" r="7" fill="currentColor" /><path d="M15 9l2-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /><path fill="#ffcf4a" d="M19 2.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" /></symbol>
+    </svg>
+
+    <div id="app">
+      <canvas id="game" data-i18n-aria="a11y.board" aria-label="Oyun tahtası. Alttaki parçaları sürükleyip tahtaya bırakın."></canvas>
+      <!-- Zincir büyüdükçe kenarlardan yükselen parıltı -->
+      <div id="chain-glow" aria-hidden="true"></div>
+
+      <!-- ============================ Oyun içi HUD ============================ -->
+      <header id="hud">
+        <div class="hud-best" data-i18n-title="hud.best" title="En iyi skor">
+          <svg aria-hidden="true"><use href="#i-crown" /></svg>
+          <span id="best">0</span>
+        </div>
+        <div class="hud-score">
+          <span id="score">0</span>
+          <span class="hud-sub"><span id="hud-mode" class="hud-mode">Normal</span><span class="hud-dot" aria-hidden="true">·</span><span id="hud-next" class="hud-next"></span></span>
+          <span class="hud-progress" aria-hidden="true"><i id="hud-progress"></i></span>
+        </div>
+        <div class="hud-actions">
+          <button id="btn-sound" class="icon-btn" type="button" aria-label="Sesi kapat">
+            <svg class="icon-on" aria-hidden="true"><use href="#i-sound" /></svg>
+            <svg class="icon-off" aria-hidden="true"><use href="#i-mute" /></svg>
+          </button>
+          <button id="btn-menu" class="icon-btn" type="button" data-i18n-aria="hud.menu" aria-label="Duraklat ve ana menüye dön">
+            <svg aria-hidden="true"><use href="#i-pause" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Kombo sayacı: tahtanın üst kenarında belirir -->
+      <div id="combo" aria-live="polite">
+        <span class="combo-label" data-i18n="hud.chain">ZİNCİR</span>
+        <span class="combo-x" id="combo-x">x2</span>
+      </div>
+
+      <!-- Bomba sayacı: tahtanın sol üst köşesinde -->
+      <div id="bomb-gauge" role="img" aria-label="">
+        <svg aria-hidden="true"><use href="#i-bomb" /></svg>
+      </div>
+
+      <footer id="boostbar">
+        <button class="boost" type="button" data-boost="undo">
+          <span class="boost-orb">
+            <svg aria-hidden="true"><use href="#i-undo" /></svg>
+            <span class="badge">1</span>
+          </span>
+          <span class="boost-label" data-i18n="boost.undo">Geri Al</span>
+        </button>
+        <button class="boost" type="button" data-boost="blast">
+          <span class="boost-orb">
+            <svg aria-hidden="true"><use href="#i-bolt" /></svg>
+            <span class="badge">1</span>
+          </span>
+          <span class="boost-label" data-i18n="boost.blast">Sarsıntı</span>
+        </button>
+        <button class="boost" type="button" data-boost="reroll">
+          <span class="boost-orb">
+            <svg aria-hidden="true"><use href="#i-reroll" /></svg>
+            <span class="badge">1</span>
+          </span>
+          <span class="boost-label" data-i18n="boost.reroll">Yenile</span>
+        </button>
+      </footer>
+      <div id="safe-bottom" aria-hidden="true"></div>
+
+      <div id="toast" role="status" aria-live="polite"></div>
+
+      <!-- Rekor / başarım kutlaması: kısa ışık patlaması (dokunmayı engellemez) -->
+      <div id="celebrate" aria-hidden="true"><i class="cel-rays"></i><i class="cel-ring"></i></div>
+
+      <!-- Yalnızca web: telefon yatay tutulursa (Android'de yön dikeye kilitli) -->
+      <div id="rotate-lock" aria-live="polite">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5" /><path d="M11 18h2" /></g></svg>
+        <p data-i18n="rotate.msg"></p>
+      </div>
+
+      <!-- Yeni rekor kutlaması: büyük, enerjik yazı (dokunmayı engellemez) -->
+      <div id="record-cel" aria-live="assertive" hidden>
+        <span class="rc-burst" aria-hidden="true"></span>
+        <span id="rc-kicker" class="rc-kicker"></span>
+        <span id="rc-title" class="rc-title"></span>
+        <span id="rc-score" class="rc-score"></span>
+      </div>
+
+      <!-- Başarım bildirimi: oyunu durdurmaz, dokunmayı engellemez -->
+      <div id="ach-toast" role="status" aria-live="polite">
+        <span class="ach-toast-icon"><svg aria-hidden="true"><use href="#i-trophy" /></svg></span>
+        <span class="ach-toast-text">
+          <small id="ach-toast-label"></small>
+          <b id="ach-toast-title"></b>
+        </span>
+      </div>
+
+      <!-- ============================ Ana Menü (tam ekran) ============================ -->
+      <section id="home" class="screen" data-i18n-aria="home.aria" aria-label="Ana menü">
+        <canvas id="home-fx" aria-hidden="true"></canvas>
+
+        <div class="home-col">
+          <header class="brand">
+            <svg class="brand-mark" viewBox="22 22 64 64" aria-hidden="true">
+              <defs><linearGradient id="bml0g" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="78" y2="0"><stop offset="0" stop-color="#FFD45A" stop-opacity="0"/><stop offset=".28" stop-color="#FFD45A" stop-opacity="0.42"/><stop offset=".72" stop-color="#FFD45A" stop-opacity="0.42"/><stop offset="1" stop-color="#FFD45A" stop-opacity="0"/></linearGradient><linearGradient id="bml0c" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="78" y2="0"><stop offset="0" stop-color="#FFF6D0" stop-opacity="0"/><stop offset=".28" stop-color="#FFF6D0" stop-opacity="1"/><stop offset=".72" stop-color="#FFF6D0" stop-opacity="1"/><stop offset="1" stop-color="#FFF6D0" stop-opacity="0"/></linearGradient><linearGradient id="bml1g" gradientUnits="userSpaceOnUse" x1="25" y1="0" x2="83" y2="0"><stop offset="0" stop-color="#6FE2FF" stop-opacity="0"/><stop offset=".28" stop-color="#6FE2FF" stop-opacity="0.42"/><stop offset=".72" stop-color="#6FE2FF" stop-opacity="0.42"/><stop offset="1" stop-color="#6FE2FF" stop-opacity="0"/></linearGradient><linearGradient id="bml1c" gradientUnits="userSpaceOnUse" x1="25" y1="0" x2="83" y2="0"><stop offset="0" stop-color="#E6FCFF" stop-opacity="0"/><stop offset=".28" stop-color="#E6FCFF" stop-opacity="1"/><stop offset=".72" stop-color="#E6FCFF" stop-opacity="1"/><stop offset="1" stop-color="#E6FCFF" stop-opacity="0"/></linearGradient><linearGradient id="bmb0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3B8"/><stop offset=".45" stop-color="#FFCF4A"/><stop offset="1" stop-color="#E0861C"/></linearGradient><linearGradient id="bmb1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#AEDCFF"/><stop offset=".45" stop-color="#3FA2FF"/><stop offset="1" stop-color="#1D57CF"/></linearGradient><linearGradient id="bmb2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB7C0"/><stop offset=".45" stop-color="#FF5D6C"/><stop offset="1" stop-color="#BE2446"/></linearGradient></defs>
+              <path d="M30,45.5 H54.5 L56.8,43.2 L59.2,47.8 L61.5,45.5 H78" fill="none" stroke="url(#bml0g)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M30,45.5 H54.5 L56.8,43.2 L59.2,47.8 L61.5,45.5 H78" fill="none" stroke="url(#bml0c)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M25,62.5 H44.5 L46.8,60.2 L49.2,64.8 L51.5,62.5 H83" fill="none" stroke="url(#bml1g)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M25,62.5 H44.5 L46.8,60.2 L49.2,64.8 L51.5,62.5 H83" fill="none" stroke="url(#bml1c)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><rect x="42.25" y="31.5" width="11" height="11" rx="2.4" fill="url(#bmb0)"/><rect x="43.85" y="32.8" width="7.8" height="2.1" rx="1.05" fill="#fff" fill-opacity=".45"/><rect x="54.75" y="31.5" width="11" height="11" rx="2.4" fill="url(#bmb0)"/><rect x="56.35" y="32.8" width="7.8" height="2.1" rx="1.05" fill="#fff" fill-opacity=".45"/><rect x="36" y="48.5" width="11" height="11" rx="2.4" fill="url(#bmb1)"/><rect x="37.6" y="49.8" width="7.8" height="2.1" rx="1.05" fill="#fff" fill-opacity=".45"/><rect x="48.5" y="48.5" width="11" height="11" rx="2.4" fill="url(#bmb1)"/><rect x="50.1" y="49.8" width="7.8" height="2.1" rx="1.05" fill="#fff" fill-opacity=".45"/><rect x="61" y="48.5" width="11" height="11" rx="2.4" fill="url(#bmb1)"/><rect x="62.6" y="49.8" width="7.8" height="2.1" rx="1.05" fill="#fff" fill-opacity=".45"/><rect x="29.75" y="65.5" width="11" height="11" rx="2.4" fill="url(#bmb2)"/><rect x="31.35" y="66.8" width="7.8" height="2.1" rx="1.05" fill="#fff" fill-opacity=".45"/><rect x="42.25" y="65.5" width="11" height="11" rx="2.4" fill="url(#bmb2)"/><rect x="43.85" y="66.8" width="7.8" height="2.1" rx="1.05" fill="#fff" fill-opacity=".45"/><rect x="54.75" y="65.5" width="11" height="11" rx="2.4" fill="url(#bmb2)"/><rect x="56.35" y="66.8" width="7.8" height="2.1" rx="1.05" fill="#fff" fill-opacity=".45"/><rect x="67.25" y="65.5" width="11" height="11" rx="2.4" fill="url(#bmb2)"/><rect x="68.85" y="66.8" width="7.8" height="2.1" rx="1.05" fill="#fff" fill-opacity=".45"/><path d="M56.8,40 Q56.8,43.2 60,43.2 Q56.8,43.2 56.8,46.400000000000006 Q56.8,43.2 53.599999999999994,43.2 Q56.8,43.2 56.8,40 Z" fill="#fff"/><path d="M49.2,62 Q49.2,64.8 52,64.8 Q49.2,64.8 49.2,67.6 Q49.2,64.8 46.400000000000006,64.8 Q49.2,64.8 49.2,62 Z" fill="#fff"/><path d="M71.5,27.6 Q71.5,30 73.9,30 Q71.5,30 71.5,32.4 Q71.5,30 69.1,30 Q71.5,30 71.5,27.6 Z" fill="#fff"/>
+            </svg>
+            <h1 class="logo">GRAV<span>FALL</span></h1>
+          </header>
+
+          <div class="home-best">
+            <span class="home-best-label"><svg aria-hidden="true"><use href="#i-crown" /></svg><span data-i18n="home.best">En iyi skor</span> · <span id="home-best-mode">Normal</span></span>
+            <strong id="home-best">0</strong>
+          </div>
+
+          <div class="home-actions">
+            <button id="home-primary" class="btn btn-primary btn-xl" type="button">
+              <svg aria-hidden="true"><use href="#i-play" /></svg>
+              <span class="btn-text">
+                <span id="home-primary-title" class="btn-title">Oyna</span>
+                <span id="home-primary-sub" class="btn-sub">Normal</span>
+              </span>
+            </button>
+            <div class="seg diff-seg" id="home-difficulty" role="radiogroup" data-i18n-aria="home.difficulty" aria-label="Zorluk">
+              <button type="button" role="radio" data-diff="easy"><span data-i18n="diff.easy">Kolay</span><small data-i18n="diff.easy.hint"></small></button>
+              <button type="button" role="radio" data-diff="normal"><span data-i18n="diff.normal">Normal</span><small data-i18n="diff.normal.hint"></small></button>
+              <button type="button" role="radio" data-diff="hard"><span data-i18n="diff.hard">Zor</span><small data-i18n="diff.hard.hint"></small></button>
+            </div>
+            <button id="home-new" class="btn btn-secondary btn-compact" type="button" hidden>Yeni Oyun</button>
+          </div>
+
+          <nav class="tile-grid">
+        <button class="tile" type="button" data-open="achievements">
+          <svg aria-hidden="true"><use href="#i-trophy" /></svg>
+          <span class="tile-text"><b data-i18n="nav.achievements">Başarımlar</b><em id="home-ach">0 / 50</em></span>
+        </button>
+        <button class="tile" type="button" data-open="stats">
+          <svg aria-hidden="true"><use href="#i-chart" /></svg>
+          <span class="tile-text"><b data-i18n="nav.stats">İstatistikler</b></span>
+        </button>
+        <button class="tile" type="button" data-open="themes">
+          <svg aria-hidden="true"><use href="#i-palette" /></svg>
+          <span class="tile-text"><b data-i18n="nav.themes">Temalar</b><em id="home-theme"></em></span>
+        </button>
+        <button class="tile" type="button" data-open="howto">
+          <svg aria-hidden="true"><use href="#i-book" /></svg>
+          <span class="tile-text"><b data-i18n="nav.howto">Nasıl Oynanır</b></span>
+        </button>
+        <button class="tile" type="button" data-open="settings">
+          <svg aria-hidden="true"><use href="#i-gear" /></svg>
+          <span class="tile-text"><b data-i18n="nav.settings">Ayarlar</b></span>
+        </button>
+        <button class="tile" type="button" data-open="report">
+          <svg aria-hidden="true"><use href="#i-bug" /></svg>
+          <span class="tile-text"><b data-i18n="nav.report">Hata Bildir</b></span>
+        </button>
+      </nav>
+
+          <div class="home-foot">
+            <button id="home-sound" class="mini-btn" type="button" role="switch" aria-checked="true" data-i18n-aria="settings.sound" aria-label="Ses">
+              <svg class="icon-on" aria-hidden="true"><use href="#i-sound" /></svg>
+              <svg class="icon-off" aria-hidden="true"><use href="#i-mute" /></svg>
+            </button>
+            <button id="home-music" class="mini-btn" type="button" role="switch" aria-checked="true" data-i18n-aria="settings.music" aria-label="Müzik">
+              <svg class="icon-on" aria-hidden="true"><use href="#i-music" /></svg>
+              <svg class="icon-off" aria-hidden="true"><use href="#i-music-off" /></svg>
+            </button>
+            <div class="lang-switch" role="radiogroup" data-i18n-aria="a11y.language" aria-label="Dil">
+              <button type="button" role="radio" data-lang="tr" lang="tr">TR</button>
+              <button type="button" role="radio" data-lang="en" lang="en">EN</button>
+              <button type="button" role="radio" data-lang="ru" lang="ru">RU</button>
+            </div>
+          </div>
+
+          <p id="storage-warning" class="home-warn" hidden data-i18n="home.storageWarn"></p>
+          <p class="version" id="app-version"></p>
+        </div>
+      </section>
+
+      <!-- ============================ Ayarlar ============================ -->
+      <section id="page-settings" class="screen page" hidden aria-labelledby="settings-title">
+        <header class="page-bar">
+          <button class="back-btn" type="button" data-back data-i18n-aria="a11y.back" aria-label="Geri">
+            <svg aria-hidden="true"><use href="#i-back" /></svg>
+          </button>
+          <h2 id="settings-title" data-i18n="nav.settings">Ayarlar</h2>
+        </header>
+        <div class="screen-scroll scrollable">
+          <div class="page-col">
+            <h3 class="sec-title" data-i18n="settings.general">Oyun</h3>
+            <div class="settings-list">
+              <button id="set-sound" class="toggle" type="button" role="switch" aria-checked="true">
+                <svg aria-hidden="true"><use href="#i-sound" /></svg><span data-i18n="settings.sound">Ses</span><i class="switch" aria-hidden="true"></i>
+              </button>
+              <button id="set-music" class="toggle" type="button" role="switch" aria-checked="true">
+                <svg aria-hidden="true"><use href="#i-music" /></svg><span data-i18n="settings.music">Müzik</span><i class="switch" aria-hidden="true"></i>
+              </button>
+              <div class="music-style">
+                <span id="music-style-title" data-i18n="settings.musicStyle">Müzik türü</span>
+                <div class="seg" role="radiogroup" aria-labelledby="music-style-title">
+                  <button type="button" role="radio" data-music-style="energetic" data-i18n="settings.musicStyle.energetic">Enerjik</button>
+                  <button type="button" role="radio" data-music-style="calm" data-i18n="settings.musicStyle.calm">Sakin</button>
+                </div>
+              </div>
+              <button id="set-vibration" class="toggle" type="button" role="switch" aria-checked="true">
+                <svg aria-hidden="true"><use href="#i-vibrate" /></svg><span data-i18n="settings.vibration">Titreşim</span><i class="switch" aria-hidden="true"></i>
+              </button>
+              <button id="set-particles" class="toggle toggle-hint" type="button" role="switch" aria-checked="true" aria-describedby="particles-hint">
+                <svg aria-hidden="true"><use href="#i-sparkle" /></svg>
+                <span class="toggle-text"><span data-i18n="settings.particles">Parçacık Efektleri</span><small id="particles-hint" data-i18n="settings.particlesHint"></small></span>
+                <i class="switch" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <h3 class="sec-title" id="lang-title" data-i18n="settings.language">Dil</h3>
+            <div class="seg lang-seg" role="radiogroup" aria-labelledby="lang-title">
+              <button type="button" role="radio" data-lang="tr" lang="tr">Türkçe</button>
+              <button type="button" role="radio" data-lang="en" lang="en">English</button>
+              <button type="button" role="radio" data-lang="ru" lang="ru">Русский</button>
+            </div>
+
+            <h3 class="sec-title" data-i18n="settings.support">Destek ve bilgi</h3>
+            <nav class="link-list">
+              <button class="link-row" type="button" data-open="themes">
+                <svg aria-hidden="true"><use href="#i-palette" /></svg><span data-i18n="nav.themes">Temalar</span>
+                <svg class="chev" aria-hidden="true"><use href="#i-chevron" /></svg>
+              </button>
+              <button class="link-row" type="button" data-open="howto">
+                <svg aria-hidden="true"><use href="#i-book" /></svg><span data-i18n="nav.howto">Nasıl Oynanır</span>
+                <svg class="chev" aria-hidden="true"><use href="#i-chevron" /></svg>
+              </button>
+              <button class="link-row" type="button" data-open="report">
+                <svg aria-hidden="true"><use href="#i-bug" /></svg><span data-i18n="nav.report">Hata Bildir</span>
+                <svg class="chev" aria-hidden="true"><use href="#i-chevron" /></svg>
+              </button>
+              <button class="link-row" type="button" data-open="privacy">
+                <svg aria-hidden="true"><use href="#i-shield" /></svg><span data-i18n="nav.privacy">Gizlilik Politikası</span>
+                <svg class="chev" aria-hidden="true"><use href="#i-chevron" /></svg>
+              </button>
+            </nav>
+            <p class="version" id="settings-version"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ Hata Bildir ============================ -->
+      <section id="page-report" class="screen page" hidden aria-labelledby="report-title">
+        <header class="page-bar">
+          <button class="back-btn" type="button" data-back data-i18n-aria="a11y.back" aria-label="Geri">
+            <svg aria-hidden="true"><use href="#i-back" /></svg>
+          </button>
+          <h2 id="report-title" data-i18n="nav.report">Hata Bildir</h2>
+        </header>
+        <div class="screen-scroll scrollable">
+          <div class="page-col">
+            <div class="report-card">
+              <span class="report-ig" aria-hidden="true"><svg><use href="#i-instagram" /></svg></span>
+              <div class="report-handle"><b>@suleymanaskeroglu</b><small>Instagram</small></div>
+            </div>
+            <p class="report-intro" data-i18n="report.intro"></p>
+            <a id="report-open" class="btn btn-primary btn-lg" href="https://www.instagram.com/suleymanaskeroglu/" target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true"><use href="#i-instagram" /></svg><span data-i18n="report.open">Instagram’da mesaj gönder</span>
+            </a>
+            <h3 class="sec-title" data-i18n="report.summary">Hata özeti</h3>
+            <pre id="report-summary" class="report-summary" tabindex="0"></pre>
+            <button id="report-copy" class="btn btn-secondary" type="button">
+              <svg aria-hidden="true"><use href="#i-copy" /></svg><span data-i18n="report.copy">Hata özetini kopyala</span>
+            </button>
+            <p class="hint report-note" data-i18n="report.note"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ Nasıl Oynanır ============================ -->
+      <section id="page-howto" class="screen page" hidden aria-labelledby="howto-title">
+        <header class="page-bar">
+          <button class="back-btn" type="button" data-back data-i18n-aria="a11y.back" aria-label="Geri">
+            <svg aria-hidden="true"><use href="#i-back" /></svg>
+          </button>
+          <h2 id="howto-title" data-i18n="nav.howto">Nasıl Oynanır</h2>
+        </header>
+        <div class="screen-scroll scrollable">
+          <article class="page-col prose">
+            <div id="howto-guide" class="guide-host"></div>
+
+            <h3 data-i18n="howto.difficulty">Zorluk seviyeleri</h3>
+            <div id="howto-diffs" class="diff-list"></div>
+
+            <h3 data-i18n="howto.dictionary">Özel blok sözlüğü</h3>
+            <div class="dict-grid">
+              <div class="dict-card"><span class="bk bk-heavy" aria-hidden="true"></span><div><b data-i18n="howto.heavy.t"></b><p data-i18n="howto.heavy.d"></p></div></div>
+              <div class="dict-card"><span class="bk bk-locked" aria-hidden="true"></span><div><b data-i18n="howto.locked.t"></b><p data-i18n="howto.locked.d"></p></div></div>
+              <div class="dict-card"><span class="bk bk-bonus" aria-hidden="true"></span><div><b data-i18n="howto.bonus.t"></b><p data-i18n="howto.bonus.d"></p></div></div>
+              <div class="dict-card"><span class="bk bk-bomb" aria-hidden="true"></span><div><b data-i18n="howto.bomb.t"></b><p data-i18n="howto.bomb.d"></p></div></div>
+              <div class="dict-card"><span class="bk bk-cascade" aria-hidden="true"><i></i><i></i><i></i></span><div><b data-i18n="howto.cascade.t"></b><p data-i18n="howto.cascade.d"></p></div></div>
+            </div>
+
+            <h3 data-i18n="howto.boosts">Güçlendirmeler</h3>
+            <ul class="feature-list">
+              <li><svg aria-hidden="true"><use href="#i-undo" /></svg><span><b data-i18n="boost.undo"></b> — <span data-i18n="boost.undo.desc"></span></span></li>
+              <li><svg aria-hidden="true"><use href="#i-bolt" /></svg><span><b data-i18n="boost.blast"></b> — <span data-i18n="boost.blast.desc"></span></span></li>
+              <li><svg aria-hidden="true"><use href="#i-reroll" /></svg><span><b data-i18n="boost.reroll"></b> — <span data-i18n="boost.reroll.desc"></span></span></li>
+            </ul>
+            <p class="hint" data-i18n-html="howto.adHint"></p>
+
+            <h3 data-i18n="howto.scoring">Puanlama</h3>
+            <table class="score-table">
+              <tbody>
+                <tr><td data-i18n="howto.score.placed"></td><td>1</td></tr>
+                <tr><td data-i18n="howto.score.cleared"></td><td>10</td></tr>
+                <tr><td data-i18n="howto.score.heavy"></td><td>15 / 25</td></tr>
+                <tr><td data-i18n="howto.score.locked"></td><td>15 / 40</td></tr>
+                <tr><td data-i18n="howto.score.bomb"></td><td>+30</td></tr>
+                <tr><td data-i18n="howto.score.multi"></td><td>×1.5 · ×2 · ×2.5</td></tr>
+                <tr><td data-i18n="howto.score.chain"></td><td>×2 · ×3 · ×4 …</td></tr>
+                <tr><td data-i18n="howto.score.bonus"></td><td>×2 · ×3 …</td></tr>
+                <tr><td data-i18n="howto.score.clearAll"></td><td>+300</td></tr>
+              </tbody>
+            </table>
+
+            <h3 data-i18n="howto.gameOver">Oyun sonu</h3>
+            <p data-i18n="howto.gameOver.d"></p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============================ İstatistikler ============================ -->
+      <section id="page-stats" class="screen page" hidden aria-labelledby="stats-title">
+        <header class="page-bar">
+          <button class="back-btn" type="button" data-back data-i18n-aria="a11y.back" aria-label="Geri">
+            <svg aria-hidden="true"><use href="#i-back" /></svg>
+          </button>
+          <h2 id="stats-title" data-i18n="nav.stats">İstatistikler</h2>
+        </header>
+        <div class="screen-scroll scrollable">
+          <div class="page-col" id="stats-body"></div>
+        </div>
+      </section>
+
+      <!-- ============================ Başarımlar ============================ -->
+      <section id="page-achievements" class="screen page" hidden aria-labelledby="ach-title">
+        <header class="page-bar">
+          <button class="back-btn" type="button" data-back data-i18n-aria="a11y.back" aria-label="Geri">
+            <svg aria-hidden="true"><use href="#i-back" /></svg>
+          </button>
+          <h2 id="ach-title" data-i18n="nav.achievements">Başarımlar</h2>
+          <span class="page-bar-value" id="ach-count">0 / 50</span>
+        </header>
+        <div class="screen-scroll scrollable">
+          <div class="page-col" id="ach-body"></div>
+        </div>
+      </section>
+
+      <!-- ============================ Temalar ============================ -->
+      <section id="page-themes" class="screen page" hidden aria-labelledby="themes-title">
+        <header class="page-bar">
+          <button class="back-btn" type="button" data-back data-i18n-aria="a11y.back" aria-label="Geri">
+            <svg aria-hidden="true"><use href="#i-back" /></svg>
+          </button>
+          <h2 id="themes-title" data-i18n="nav.themes">Temalar</h2>
+        </header>
+        <div class="screen-scroll scrollable">
+          <div class="page-col" id="themes-body" role="radiogroup" aria-labelledby="themes-title"></div>
+        </div>
+      </section>
+
+      <!-- ============================ Gizlilik Politikası ============================ -->
+      <section id="page-privacy" class="screen page" hidden aria-labelledby="privacy-title">
+        <header class="page-bar">
+          <button class="back-btn" type="button" data-back data-i18n-aria="a11y.back" aria-label="Geri">
+            <svg aria-hidden="true"><use href="#i-back" /></svg>
+          </button>
+          <h2 id="privacy-title" data-i18n="nav.privacy">Gizlilik Politikası</h2>
+        </header>
+        <div class="screen-scroll scrollable">
+          <article class="page-col prose">
+            <div data-i18n-html="privacy.body"></div>
+            <button id="privacy-reset" class="btn btn-danger" type="button" data-i18n="privacy.reset">Cihazdaki tüm oyun verilerini sil</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============================ Oyun sonu ============================ -->
+      <section id="gameover" class="overlay" hidden aria-labelledby="go-title" role="dialog" aria-modal="true">
+        <div class="panel go-panel">
+          <h2 id="go-title" class="go-title" data-i18n="go.title">Oyun Bitti</h2>
+          <div class="go-score">
+            <span id="go-score">0</span>
+            <small id="go-record" hidden data-i18n="go.record">YENİ REKOR</small>
+          </div>
+          <div class="go-meta"><span id="go-mode">Normal</span> · <span data-i18n="go.best">En iyi</span> <b id="go-best">0</b></div>
+
+          <div class="go-stats" data-i18n-aria="go.summary">
+            <div><strong id="go-lines">0</strong><span data-i18n="go.lines">Satır</span></div>
+            <div><strong id="go-chain">x0</strong><span data-i18n="go.chain">En uzun zincir</span></div>
+            <div><strong id="go-placed">0</strong><span data-i18n="go.placed">Blok</span></div>
+            <div><strong id="go-durable">0</strong><span data-i18n="go.durable">Dayanıklı kırılan</span></div>
+          </div>
+
+          <div id="go-ach" class="go-ach" hidden>
+            <div class="section-label" data-i18n="go.ach">Bu oyunda açılan başarımlar</div>
+            <ul id="go-ach-list" class="ach-chips"></ul>
+          </div>
+
+          <div class="panel-actions">
+            <button id="go-restart" class="btn btn-primary btn-lg" type="button">
+              <svg aria-hidden="true"><use href="#i-reroll" /></svg><span data-i18n="go.restart">Yeniden Başla</span>
+            </button>
+            <button id="go-home" class="btn btn-secondary" type="button">
+              <svg aria-hidden="true"><use href="#i-home" /></svg><span data-i18n="go.home">Ana Menü</span>
+            </button>
+          </div>
+
+          <div class="go-rescue">
+            <div class="section-label" data-i18n="go.rescue">Ya da yardımla devam et</div>
+            <div class="rescue">
+              <button class="rescue-btn" type="button" data-rescue="undo">
+                <svg aria-hidden="true"><use href="#i-undo" /></svg>
+                <span class="rescue-text"><b data-i18n="boost.undo">Geri Al</b><small data-i18n="rescue.undo">Son hamle</small></span>
+                <span class="cost"></span>
+              </button>
+              <button class="rescue-btn" type="button" data-rescue="blast">
+                <svg aria-hidden="true"><use href="#i-bolt" /></svg>
+                <span class="rescue-text"><b data-i18n="boost.blast">Sarsıntı</b><small data-i18n="rescue.blast">Alt satır</small></span>
+                <span class="cost"></span>
+              </button>
+              <button class="rescue-btn" type="button" data-rescue="reroll">
+                <svg aria-hidden="true"><use href="#i-reroll" /></svg>
+                <span class="rescue-text"><b data-i18n="boost.reroll">Yenile</b><small data-i18n="rescue.reroll">Yeni 3 parça</small></span>
+                <span class="cost"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ İlk oyun rehberi ============================ -->
+      <section id="tutorial" class="overlay" hidden aria-labelledby="tut-title" role="dialog" aria-modal="true">
+        <div class="panel">
+          <h2 id="tut-title" class="panel-title" data-i18n="nav.howto">Nasıl Oynanır</h2>
+          <div id="tutorial-guide" class="guide-host"></div>
+        </div>
+      </section>
+
+      <!-- ============================ Onay diyaloğu ============================ -->
+      <section id="confirm" class="overlay" hidden role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-body">
+        <div class="panel panel-sm">
+          <div id="confirm-icon" class="confirm-icon" aria-hidden="true"></div>
+          <h2 id="confirm-title" class="panel-title" data-i18n="confirm.title">Emin misin?</h2>
+          <p id="confirm-body" class="panel-body"></p>
+          <div class="panel-actions row">
+            <button id="confirm-cancel" class="btn btn-secondary" type="button" data-i18n="confirm.cancel">Vazgeç</button>
+            <button id="confirm-ok" class="btn btn-primary" type="button" data-i18n="confirm.ok">Tamam</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ Ödüllü reklam simülasyonu ============================ -->
+      <section id="ad" class="overlay" hidden role="dialog" aria-modal="true" data-i18n-aria="ad.aria" aria-label="Ödüllü reklam simülasyonu">
+        <div class="panel panel-sm ad-panel">
+          <p class="ad-tag" data-i18n="ad.tag">TEST REKLAMI · SİMÜLASYON</p>
+          <div class="ad-count" id="ad-count">3</div>
+          <div class="ad-bar"><div id="ad-progress"></div></div>
+          <p class="panel-body" data-i18n="ad.body"></p>
+          <p class="hint"><span data-i18n="ad.placement">Yerleşim:</span> <code id="ad-placement"></code></p>
+          <div class="panel-actions">
+            <button id="ad-claim" class="btn btn-primary" type="button" disabled data-i18n="ad.claim">Ödülü Al</button>
+            <button id="ad-skip" class="btn btn-ghost" type="button" data-i18n="ad.skip">Kapat (ödül yok)</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
