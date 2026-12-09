@@ -80,14 +80,21 @@
   <body>
     <main>
       <h1>Gravfall</h1>
-      <p class="meta">Uygulama / App / Приложение: Gravfall (<code>com.gravfall.game</code>) · Sürüm / Version / Версия 1.5.0 · Geliştirici / Developer / Разработчик: Süleyman Askeroğlu · Yürürlük / Effective / Действует с: 9 Aralık 2026 / December 9, 2026 / 9 декабря 2026</p>
+      <p class="meta">Uygulama / App / Приложение: Gravfall (<code>com.gravfall.game</code>) · Sürüm / Version / Версия 1.6.0 · Geliştirici / Developer / Разработчик: Süleyman Askeroğlu · Yürürlük / Effective / Действует с: 9 Aralık 2026 / December 9, 2026 / 9 декабря 2026</p>
       <nav class="lang"><a href="#tr">Türkçe</a><a href="#en">English</a><a href="#ru">Русский</a></nav>
 
       <section id="tr" lang="tr">
         <h2>Gizlilik Politikası</h2>
-        <div class="callout"><b>Kısaca:</b> Gravfall kişisel veri toplamaz, hesap istemez ve internete bağlanmaz. Oyun ilerlemen yalnızca kendi cihazında saklanır.</div>
-        <h3>1. Topladığımız veriler</h3>
-        <p>Hiçbiri. Gravfall; adın, e-postan, konumun, kişilerin, fotoğrafların veya reklam kimliğin gibi kişisel ya da cihaz kimliği niteliğinde hiçbir veriyi toplamaz, işlemez veya üçüncü taraflarla paylaşmaz. Uygulamada analitik, çökme raporlama veya izleme aracı bulunmaz.</p>
+        <div class="callout"><b>Kısaca:</b> Gravfall hesap istemez; oyun ilerlemen yalnızca kendi cihazında saklanır. Tek istisna <b>zor mod skor tablosudur</b>: bunun için rastgele bir oyuncu kimliği, takma adın ve zor mod rekorun sunucumuza gönderilir. İstediğin an Ayarlar'dan tablodan çıkıp bu verileri silebilirsin.</div>
+        <h3>1. Topladığımız veriler: skor tablosu</h3>
+        <p>Gravfall'da analitik, çökme raporlama veya izleme aracı yoktur; adın, e-postan, konumun, kişilerin, fotoğrafların veya reklam kimliğin toplanmaz. Tek çevrimiçi özellik <b>zor mod skor tablosudur</b> (ilk 10). Uygulama ilk açılışta seni rastgele bir takma adla tabloya kaydeder ve bunun için sunucumuza şunlar gönderilir:</p>
+        <ul>
+        <li>Rastgele oluşturulan bir oyuncu kimliği ve gizli anahtar (yalnızca bu uygulama için; cihaz kimliği değildir)</li>
+        <li>Takma adın (rastgele verilen ya da senin seçtiğin) ve uygulama dilin (rastgele adı bu dilde üretmek ve seni o dilin tablosuna koymak için; Türkçe, İngilizce ve Rusça tablolar ayrıdır, dili değiştirirsen rekorun da yeni dilin tablosuna geçer)</li>
+        <li>Zor moddaki en iyi skorun ve o oyunun hamle kaydı (skoru sunucuda yeniden oynatıp hileyi önlemek için)</li>
+        <li>Uygunsuz diye bildirdiğin takma adlar</li>
+        </ul>
+        <p><b>Amaç:</b> yalnızca tabloyu göstermek ve sahte skorları engellemek. Bu veriler satılmaz, reklam için kullanılmaz ve üçüncü taraflarla paylaşılmaz. <b>Yer:</b> geliştiricinin InterServer'dan kiraladığı, ABD'deki sunucu (gravfall.klausmedya.com); bağlantı HTTPS ile şifrelidir. <b>Süre:</b> tablodan çıkana kadar saklanır. Sunucu kayıtlarında IP adresin en fazla 30 gün tutulur ve yalnızca kötüye kullanımı önlemek için kullanılır. <b>Silme:</b> Ayarlar › Skor tablosu › "Skor tablosundan çık" takma adını, rekorunu ve bildirimlerini sunucudan hemen siler; aşağıdaki e-posta adresine yazarak da silinmesini isteyebilirsin. Takma adını Ayarlar'dan iki kez ücretsiz değiştirebilirsin; uygunsuz adlar sıfırlanır, kuralları çiğneyen oyuncular tablodan çıkarılabilir.</p>
         <h3>2. Cihazında saklanan veriler</h3>
         <p>Oyunun çalışması için aşağıdaki bilgiler <b>yalnızca cihazında</b>, uygulamanın yerel depolamasında (WebView localStorage) tutulur:</p>
         <ul>
@@ -95,9 +102,10 @@
         <li>İstatistikler: zorluk başına en iyi skor, en uzun zincir, oynanan oyun sayısı, toplam puan, temizlenen satır, yerleştirilen ve kırılan blok sayıları, patlatılan bomba ve kullanılan yardım sayısı</li>
         <li>Başarımlar: 50 başarımdan hangilerinin açıldığı ve açılma tarihleri</li>
         <li>Devam eden oyun: tahta, tepsideki parçalar, skor, bomba sayacı, o oyunun özet istatistikleri ve kalan güçlendirme hakları</li>
+        <li>Skor tablosu: oyuncu kimliğin, gizli anahtarın, takma adın ve son indirilen tablo</li>
         </ul>
-        <p>Bu veriler bize ya da başka birine gönderilmez, reklam veya analitik amacıyla kullanılmaz ve Android yedeklemesine ya da yeni cihaza aktarıma dahil edilmez. Uygulamayı kaldırdığında silinir. Uygulama içindeki "Cihazdaki tüm oyun verilerini sil" düğmesiyle (Ayarlar › Gizlilik Politikası) istediğin an silebilirsin; bu işlem istatistikleri, başarımları, tema ve dil seçimini de sıfırlar.</p>
-        <p><b>Tarayıcı sürümü:</b> Gravfall'u darknek.github.io/gravfall/play adresinden tarayıcıda oynarsan aynı veriler yalnızca o tarayıcının yerel depolamasında tutulur ve tarayıcı verilerini sildiğinde silinir. Site GitHub Pages'te barındırılır; sayfa açılırken GitHub sunucularına yapılan bağlantı (ör. IP adresin) GitHub'ın kendi gizlilik bildirimine tabidir. Bu bilgilere bizim erişimimiz yoktur.</p>
+        <p>Bu veriler bize ya da başka birine gönderilmez, reklam veya analitik amacıyla kullanılmaz ve Android yedeklemesine ya da yeni cihaza aktarıma dahil edilmez. Uygulamayı kaldırdığında silinir. Uygulama içindeki "Cihazdaki tüm oyun verilerini sil" düğmesiyle (Ayarlar › Gizlilik Politikası) istediğin an silebilirsin; bu işlem istatistikleri, başarımları, tema ve dil seçimini de sıfırlar. Sunucudaki skor tablosu verilerin bu düğmeyle değil, "Skor tablosundan çık" ile silinir.</p>
+        <p><b>Tarayıcı sürümü:</b> Gravfall'u darknek.github.io/gravfall/play adresinden tarayıcıda oynarsan aynı veriler yalnızca o tarayıcının yerel depolamasında tutulur ve tarayıcı verilerini sildiğinde silinir. Site GitHub Pages'te barındırılır; sayfa açılırken GitHub sunucularına yapılan bağlantı (ör. IP adresin) GitHub'ın kendi gizlilik bildirimine tabidir. Bu bilgilere bizim erişimimiz yoktur. Tarayıcı sürümünde skor tablosu yoktur ve oyun verisi hiçbir yere gönderilmez.</p>
         <h3>3. Reklamlar</h3>
         <p>Bu uygulamada <b>reklam yoktur</b>: banner, geçiş veya ödüllü reklam gösterilmez ve uygulamada hiçbir reklam SDK'sı bulunmaz. Güçlendirme hakları oyun içinde ücretsiz verilir.</p>
         <p>İleride gerçek reklam eklenirse yalnızca senin dokunup onay vererek başlattığın, isteğe bağlı ödüllü reklamlar gösterilir; oyun akışını kesen geçiş reklamları veya yanlışlıkla tıklamaya yol açacak yerleşimler kullanılmaz. Bu durumda reklam sağlayıcısının işleyebileceği veriler (ör. reklam kimliği, cihaz bilgisi, IP adresi), onay seçenekleri ve sağlayıcının gizlilik politikası bu metne <b>güncelleme yayınlanmadan önce</b> eklenir.</p>
@@ -105,9 +113,9 @@
         <p>"Hata Bildir" ekranındaki düğme, Instagram'daki <b>@suleymanaskeroglu</b> hesabını Instagram uygulamasında veya tarayıcıda açar. Bu bağlantıyla uygulamadan çıkarsın; Instagram'da paylaştıkların Instagram'ın (Meta) kendi gizlilik politikasına tabidir.</p>
         <p>"Hata özetini kopyala" düğmesi; uygulama sürümü, dil, zorluk, tema, cihaz modeli ve Android sürümü, ekran boyutu ve varsa son hata mesajı gibi teknik bilgileri <b>yalnızca panoya kopyalar</b>. Uygulama bu bilgileri hiçbir yere göndermez; paylaşıp paylaşmamak sana kalmıştır.</p>
         <h3>5. İzinler</h3>
-        <p>Uygulama yalnızca <b>titreşim</b> (android.permission.VIBRATE) iznini kullanır; bu izin dokunsal geri bildirim içindir ve ayarlardan kapatılabilir. İnternet, konum, kamera, mikrofon, rehber veya depolama izni istenmez.</p>
+        <p>Uygulama iki izin kullanır: dokunsal geri bildirim için <b>titreşim</b> (android.permission.VIBRATE; ayarlardan kapatılabilir) ve yalnızca skor tablosu için <b>internet</b> (android.permission.INTERNET). İkisi de çalışma anında sorulmayan normal izinlerdir. Konum, kamera, mikrofon, rehber veya depolama izni istenmez. İnternet olmadan da oyunun tamamı oynanır.</p>
         <h3>6. Çocuklar</h3>
-        <p>Gravfall şiddet veya uygunsuz içerik barındırmayan, genel kitleye yönelik bir bulmaca oyunudur. Hiçbir yaş grubundan kişisel veri toplanmadığı için çocuklardan da bilerek veri toplanmaz.</p>
+        <p>Gravfall şiddet veya uygunsuz içerik barındırmayan, genel kitleye yönelik bir bulmaca oyunudur. Skor tablosunda yalnızca takma ad ve puan görünür; gerçek ad, fotoğraf veya iletişim bilgisi istenmez, oyuncular arasında mesajlaşma yoktur. Takma adlar küfür süzgecinden geçer, bildirilen adlar incelenir. Çocuklardan bilerek kişisel veri toplanmaz.</p>
         <h3>7. Değişiklikler</h3>
         <p>Bu politika değişirse güncel metin uygulama içinde (Ayarlar › Gizlilik Politikası) ve mağaza sayfasındaki bağlantıda yayımlanır; yürürlük tarihi güncellenir.</p>
         <h3>8. İletişim</h3>
@@ -116,9 +124,16 @@
 
       <section id="en" lang="en">
         <h2>Privacy Policy</h2>
-        <div class="callout"><b>In short:</b> Gravfall does not collect personal data, does not require an account and does not connect to the internet. Your progress is stored only on your own device.</div>
-        <h3>1. Data we collect</h3>
-        <p>None. Gravfall does not collect, process or share with third parties any personal or device-identifying data such as your name, email, location, contacts, photos or advertising ID. The app contains no analytics, crash reporting or tracking tools.</p>
+        <div class="callout"><b>In short:</b> Gravfall does not require an account; your progress is stored only on your own device. The one exception is the <b>Hard mode leaderboard</b>: a random player ID, your nickname and your Hard record are sent to our server. You can leave the leaderboard in Settings at any time, which deletes this data.</div>
+        <h3>1. Data we collect: the leaderboard</h3>
+        <p>Gravfall has no analytics, crash reporting or tracking tools and does not collect your name, email, location, contacts, photos or advertising ID. Its only online feature is the <b>Hard mode leaderboard</b> (top 10). On first launch the app joins you to the leaderboard under a random nickname and sends our server:</p>
+        <ul>
+        <li>A randomly generated player ID and secret key (for this app only; not a device identifier)</li>
+        <li>Your nickname (randomly given or chosen by you) and your app language (to generate the random name in that language and place you on that language's board; Turkish, English and Russian boards are separate, and if you switch languages your record moves to the new board)</li>
+        <li>Your best Hard mode score and that game's move log (so the server can replay it and reject cheating)</li>
+        <li>Nicknames you report as inappropriate</li>
+        </ul>
+        <p><b>Purpose:</b> only to show the leaderboard and block fake scores. This data is not sold, not used for advertising and not shared with third parties. <b>Location:</b> a server rented by the developer from InterServer in the USA (gravfall.klausmedya.com); the connection is encrypted with HTTPS. <b>Retention:</b> kept until you leave the leaderboard. Server logs keep your IP address for at most 30 days, only to prevent abuse. <b>Deletion:</b> Settings › Leaderboard › "Leave the leaderboard" immediately deletes your nickname, record and reports from the server; you can also request deletion by email at the address below. You can change your nickname twice for free in Settings; inappropriate names are reset and players who break the rules may be removed.</p>
         <h3>2. Data stored on your device</h3>
         <p>To make the game work, the following is kept <b>only on your device</b>, in the app's local storage (WebView localStorage):</p>
         <ul>
@@ -126,9 +141,10 @@
         <li>Statistics: best score per difficulty, longest chain, games played, total score, rows cleared, blocks placed and broken, bombs detonated and assists used</li>
         <li>Achievements: which of the 50 achievements are unlocked and when</li>
         <li>Game in progress: board, tray pieces, score, bomb meter, that game's summary statistics and remaining boosts</li>
+        <li>Leaderboard: your player ID, secret key, nickname and the last downloaded list</li>
         </ul>
-        <p>This data is never sent to us or anyone else, is not used for advertising or analytics, and is excluded from Android backups and device-to-device transfers. It is deleted when you uninstall the app, and you can delete it at any time with the in-app "Delete all game data on this device" button (Settings › Privacy Policy); this also resets statistics, achievements and the theme and language choice.</p>
-        <p><b>Browser version:</b> If you play Gravfall in a browser at darknek.github.io/gravfall/play, the same data is kept only in that browser's local storage and is deleted when you clear the browser's data. The site is hosted on GitHub Pages; the connection to GitHub's servers when the page loads (e.g. your IP address) is subject to GitHub's own privacy statement. We have no access to that information.</p>
+        <p>This data is never sent to us or anyone else, is not used for advertising or analytics, and is excluded from Android backups and device-to-device transfers. It is deleted when you uninstall the app, and you can delete it at any time with the in-app "Delete all game data on this device" button (Settings › Privacy Policy); this also resets statistics, achievements and the theme and language choice. Leaderboard data on the server is not deleted by this button; use "Leave the leaderboard" instead.</p>
+        <p><b>Browser version:</b> If you play Gravfall in a browser at darknek.github.io/gravfall/play, the same data is kept only in that browser's local storage and is deleted when you clear the browser's data. The site is hosted on GitHub Pages; the connection to GitHub's servers when the page loads (e.g. your IP address) is subject to GitHub's own privacy statement. We have no access to that information. The browser version has no leaderboard and sends no game data anywhere.</p>
         <h3>3. Ads</h3>
         <p>This app contains <b>no ads</b>: no banner, interstitial or rewarded ads are shown, and it contains no ad SDK. Boosts are given for free in the game.</p>
         <p>If real ads are added in the future, only optional rewarded ads that you start yourself after explicit confirmation will be shown; no interstitials that interrupt play and no placements that cause accidental clicks. In that case the data the ad provider may process (e.g. advertising ID, device information, IP address), the consent options and the provider's privacy policy will be added to this policy <b>before the update is released</b>.</p>
@@ -136,9 +152,9 @@
         <p>The button on the "Report a Bug" screen opens the Instagram account <b>@suleymanaskeroglu</b> in the Instagram app or your browser. Following this link takes you out of the app; anything you share on Instagram is governed by Instagram's (Meta's) own privacy policy.</p>
         <p>The "Copy bug summary" button <b>only copies to your clipboard</b> technical details such as the app version, language, difficulty, theme, device model and Android version, screen size and the last error message, if any. The app never sends this information anywhere; sharing it is up to you.</p>
         <h3>5. Permissions</h3>
-        <p>The app only uses the <b>vibration</b> permission (android.permission.VIBRATE) for haptic feedback, which can be turned off in the settings. No internet, location, camera, microphone, contacts or storage permission is requested.</p>
+        <p>The app uses two permissions: <b>vibration</b> (android.permission.VIBRATE) for haptic feedback, which can be turned off in the settings, and <b>internet</b> (android.permission.INTERNET) only for the leaderboard. Both are normal permissions that are not asked at runtime. No location, camera, microphone, contacts or storage permission is requested. The whole game is playable offline.</p>
         <h3>6. Children</h3>
-        <p>Gravfall is a puzzle game for a general audience without violence or inappropriate content. Since no personal data is collected from any age group, no data is knowingly collected from children.</p>
+        <p>Gravfall is a puzzle game for a general audience without violence or inappropriate content. The leaderboard shows only nicknames and scores; no real name, photo or contact details are asked for, and players cannot message each other. Nicknames pass a profanity filter and reported names are reviewed. We do not knowingly collect personal data from children.</p>
         <h3>7. Changes</h3>
         <p>If this policy changes, the updated text is published on this screen in the app and at the link on the store page, and the effective date is updated.</p>
         <h3>8. Contact</h3>
@@ -147,9 +163,16 @@
 
       <section id="ru" lang="ru">
         <h2>Политика конфиденциальности</h2>
-        <div class="callout"><b>Кратко:</b> Gravfall не собирает персональные данные, не требует аккаунта и не подключается к интернету. Ваш прогресс хранится только на вашем устройстве.</div>
-        <h3>1. Какие данные мы собираем</h3>
-        <p>Никаких. Gravfall не собирает, не обрабатывает и не передаёт третьим лицам персональные или идентифицирующие устройство данные — имя, электронную почту, местоположение, контакты, фотографии или рекламный идентификатор. В приложении нет аналитики, отчётов о сбоях и средств отслеживания.</p>
+        <div class="callout"><b>Кратко:</b> Gravfall не требует учётной записи; прогресс хранится только на вашем устройстве. Единственное исключение — <b>таблица рекордов сложного режима</b>: на наш сервер отправляются случайный ID игрока, ваш ник и рекорд на сложном. В любой момент можно выйти из таблицы в настройках — эти данные будут удалены.</div>
+        <h3>1. Какие данные мы собираем: таблица рекордов</h3>
+        <p>В Gravfall нет аналитики, отчётов о сбоях и средств отслеживания; ваше имя, e-mail, местоположение, контакты, фото и рекламный ID не собираются. Единственная онлайн-функция — <b>таблица рекордов сложного режима</b> (топ-10). При первом запуске приложение добавляет вас в таблицу под случайным ником и отправляет на наш сервер:</p>
+        <ul>
+        <li>Случайно созданный ID игрока и секретный ключ (только для этого приложения; это не идентификатор устройства)</li>
+        <li>Ваш ник (случайный или выбранный вами) и язык приложения (чтобы создать случайное имя на этом языке и поместить вас в таблицу этого языка; таблицы для турецкого, английского и русского раздельные, при смене языка рекорд переходит в новую таблицу)</li>
+        <li>Ваш лучший результат на сложном и запись ходов этой игры (сервер переигрывает её и отклоняет читерство)</li>
+        <li>Ники, на которые вы пожаловались</li>
+        </ul>
+        <p><b>Цель:</b> только показ таблицы и защита от поддельных результатов. Данные не продаются, не используются для рекламы и не передаются третьим лицам. <b>Где:</b> сервер, арендованный разработчиком у InterServer в США (gravfall.klausmedya.com); соединение зашифровано HTTPS. <b>Срок:</b> до вашего выхода из таблицы. В журналах сервера IP-адрес хранится не более 30 дней и используется только для защиты от злоупотреблений. <b>Удаление:</b> Настройки › Таблица рекордов › «Выйти из таблицы» сразу удаляет ник, рекорд и жалобы с сервера; также можно запросить удаление по e-mail, указанному ниже. Ник можно бесплатно сменить дважды в настройках; неприемлемые имена сбрасываются, нарушителей могут удалить из таблицы.</p>
         <h3>2. Данные, хранящиеся на устройстве</h3>
         <p>Для работы игры следующие сведения хранятся <b>только на вашем устройстве</b>, в локальном хранилище приложения (WebView localStorage):</p>
         <ul>
@@ -157,9 +180,10 @@
         <li>Статистика: лучший счёт для каждой сложности, самая длинная цепь, число сыгранных игр, общий счёт, очищенные ряды, поставленные и разбитые блоки, взорванные бомбы и использованная помощь</li>
         <li>Достижения: какие из 50 достижений получены и когда</li>
         <li>Текущая игра: поле, фигуры в лотке, счёт, шкала бомбы, итоговая статистика этой игры и оставшиеся усилители</li>
+        <li>Таблица рекордов: ваш ID игрока, секретный ключ, ник и последний загруженный список</li>
         </ul>
-        <p>Эти данные никому не передаются, не используются для рекламы или аналитики и не включаются в резервные копии Android и перенос на новое устройство. Они удаляются вместе с приложением, а также их можно в любой момент удалить кнопкой «Удалить все игровые данные на устройстве» в приложении (Настройки › Политика конфиденциальности); при этом сбрасываются статистика, достижения, выбор темы и языка.</p>
-        <p><b>Браузерная версия:</b> если вы играете в Gravfall в браузере по адресу darknek.github.io/gravfall/play, те же данные хранятся только в локальном хранилище этого браузера и удаляются при очистке данных браузера. Сайт размещён на GitHub Pages; подключение к серверам GitHub при открытии страницы (например, ваш IP-адрес) регулируется собственным заявлением GitHub о конфиденциальности. У нас нет доступа к этой информации.</p>
+        <p>Эти данные никому не передаются, не используются для рекламы или аналитики и не включаются в резервные копии Android и перенос на новое устройство. Они удаляются вместе с приложением, а также их можно в любой момент удалить кнопкой «Удалить все игровые данные на устройстве» в приложении (Настройки › Политика конфиденциальности); при этом сбрасываются статистика, достижения, выбор темы и языка. Данные таблицы рекордов на сервере удаляются не этой кнопкой, а через «Выйти из таблицы».</p>
+        <p><b>Браузерная версия:</b> если вы играете в Gravfall в браузере по адресу darknek.github.io/gravfall/play, те же данные хранятся только в локальном хранилище этого браузера и удаляются при очистке данных браузера. Сайт размещён на GitHub Pages; подключение к серверам GitHub при открытии страницы (например, ваш IP-адрес) регулируется собственным заявлением GitHub о конфиденциальности. У нас нет доступа к этой информации. В браузерной версии таблицы рекордов нет, и игровые данные никуда не отправляются.</p>
         <h3>3. Реклама</h3>
         <p>В приложении <b>нет рекламы</b>: баннеры, межстраничная реклама и реклама с наградой не показываются, рекламных SDK нет. Усилители выдаются в игре бесплатно.</p>
         <p>Если в будущем появится настоящая реклама, будут показываться только необязательные ролики с наградой, которые вы запускаете сами после явного подтверждения; без межстраничной рекламы, прерывающей игру, и без размещений, провоцирующих случайные нажатия. В этом случае данные, которые может обрабатывать рекламная сеть (например, рекламный идентификатор, сведения об устройстве, IP-адрес), варианты согласия и политика конфиденциальности сети будут добавлены сюда <b>до выхода обновления</b>.</p>
@@ -167,9 +191,9 @@
         <p>Кнопка на экране «Сообщить об ошибке» открывает аккаунт <b>@suleymanaskeroglu</b> в приложении Instagram или в браузере. По этой ссылке вы покидаете приложение; всё, чем вы делитесь в Instagram, регулируется собственной политикой конфиденциальности Instagram (Meta).</p>
         <p>Кнопка «Скопировать сводку» <b>только копирует в буфер обмена</b> технические сведения: версию приложения, язык, сложность, тему, модель устройства и версию Android, размер экрана и последнее сообщение об ошибке, если оно есть. Приложение никуда не отправляет эти сведения; делиться ими — решать вам.</p>
         <h3>5. Разрешения</h3>
-        <p>Приложение использует только разрешение на <b>вибрацию</b> (android.permission.VIBRATE) для тактильной отдачи; её можно отключить в настройках. Разрешения на интернет, местоположение, камеру, микрофон, контакты или хранилище не запрашиваются.</p>
+        <p>Приложение использует два разрешения: <b>вибрацию</b> (android.permission.VIBRATE) для тактильного отклика — её можно отключить в настройках — и <b>интернет</b> (android.permission.INTERNET) только для таблицы рекордов. Оба — обычные разрешения, о которых не спрашивают во время работы. Доступ к местоположению, камере, микрофону, контактам или хранилищу не запрашивается. Без интернета игра полностью доступна.</p>
         <h3>6. Дети</h3>
-        <p>Gravfall — головоломка для широкой аудитории без насилия и неприемлемого контента. Поскольку персональные данные не собираются ни у одной возрастной группы, данные детей также сознательно не собираются.</p>
+        <p>Gravfall — головоломка для широкой аудитории без насилия и неприемлемого контента. В таблице видны только ник и очки; настоящее имя, фото или контакты не запрашиваются, переписки между игроками нет. Ники проходят фильтр нецензурной лексики, жалобы рассматриваются. Мы сознательно не собираем персональные данные детей.</p>
         <h3>7. Изменения</h3>
         <p>Если политика изменится, обновлённый текст будет опубликован на этом экране в приложении и по ссылке на странице магазина, а дата вступления в силу будет обновлена.</p>
         <h3>8. Контакты</h3>

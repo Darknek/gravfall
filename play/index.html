@@ -16,8 +16,8 @@
     <link rel="apple-touch-icon" href="./icon-192.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <title>Gravfall — Yerçekimli Blok Bulmaca</title>
-    <script type="module" crossorigin src="./assets/index-BHULhLXF.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DjW7Xq1m.css">
+    <script type="module" crossorigin src="./assets/index-BCG15H_J.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BLZPe79V.css">
   </head>
   <body>
     <!-- Paylaşılan ikonlar -->
@@ -47,6 +47,7 @@
       <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></g></symbol>
       <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" /></g></symbol>
       <symbol id="i-bug" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7.5" y="7" width="9" height="13" rx="4.5" /><path d="M9 7.5a3 3 0 0 1 6 0M12 11v9M4 9l3.5 2M20 9l-3.5 2M3.5 14.5h4M20.5 14.5h-4M4.5 20l3.3-2.4M19.5 20l-3.3-2.4" /></g></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5" /></g></symbol>
       <symbol id="i-sparkle" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8zM19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9z" /></symbol>
       <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></g></symbol>
       <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V6a2 2 0 0 1 2-2h9" /></g></symbol>
@@ -158,9 +159,16 @@
             <h1 class="logo">GRAV<span>FALL</span></h1>
           </header>
 
-          <div class="home-best">
-            <span class="home-best-label"><svg aria-hidden="true"><use href="#i-crown" /></svg><span data-i18n="home.best">En iyi skor</span> · <span id="home-best-mode">Normal</span></span>
-            <strong id="home-best">0</strong>
+          <div class="home-top">
+            <div class="home-best">
+              <span class="home-best-label"><svg aria-hidden="true"><use href="#i-crown" /></svg><span data-i18n="home.best">En iyi skor</span> · <span id="home-best-mode">Normal</span></span>
+              <strong id="home-best">0</strong>
+            </div>
+            <button id="home-board" class="home-board" type="button" data-open="board" hidden>
+              <span class="hb-title"><svg aria-hidden="true"><use href="#i-trophy" /></svg><span data-i18n="lb.title">Zor · İlk 10</span></span>
+              <ol id="home-board-list" class="hb-list"></ol>
+              <span id="home-board-me" class="hb-me"></span>
+            </button>
           </div>
 
           <div class="home-actions">
@@ -261,6 +269,22 @@
                 <i class="switch" aria-hidden="true"></i>
               </button>
             </div>
+
+            <section id="lb-settings" class="lb-settings" hidden>
+              <h3 class="sec-title" data-i18n="lb.section">Skor tablosu</h3>
+              <div class="nick-card">
+                <div class="nick-row"><span data-i18n="lb.nickname">Takma ad</span><strong id="nick-name">—</strong></div>
+                <form id="nick-form" class="nick-form" autocomplete="off">
+                  <input id="nick-input" type="text" maxlength="16" spellcheck="false" autocapitalize="off" data-i18n-placeholder="lb.placeholder" placeholder="Yeni takma ad" />
+                  <button id="nick-submit" class="btn btn-primary nick-btn" type="submit" data-i18n="lb.change">Değiştir</button>
+                </form>
+                <p id="nick-msg" class="nick-msg" aria-live="polite"></p>
+                <p class="nick-hint"><span id="nick-left"></span> <span data-i18n="lb.rule">Uygunsuz adlar kaldırılır.</span></p>
+                <p id="nick-status" class="nick-hint" hidden></p>
+                <button id="lb-leave" class="link-btn nick-leave" type="button" data-i18n="lb.leave">Skor tablosundan çık</button>
+                <button id="lb-join" class="btn nick-btn" type="button" data-i18n="lb.join" hidden>Skor tablosuna katıl</button>
+              </div>
+            </section>
 
             <h3 class="sec-title" id="lang-title" data-i18n="settings.language">Dil</h3>
             <div class="seg lang-seg" role="radiogroup" aria-labelledby="lang-title">
@@ -375,6 +399,23 @@
       </section>
 
       <!-- ============================ İstatistikler ============================ -->
+      <section id="page-board" class="screen page" hidden aria-labelledby="board-title">
+        <header class="page-bar">
+          <button class="back-btn" type="button" data-back data-i18n-aria="a11y.back" aria-label="Geri">
+            <svg aria-hidden="true"><use href="#i-back" /></svg>
+          </button>
+          <h2 id="board-title" data-i18n="lb.title">Zor · İlk 10</h2>
+        </header>
+        <div class="screen-scroll scrollable">
+          <div class="page-col">
+            <p class="board-scope" data-i18n="lb.scope">Türkçe oynayanlar arasında</p>
+            <ol id="board-list" class="board-list"></ol>
+            <p id="board-me" class="board-me"></p>
+            <p id="board-status" class="board-status"></p>
+          </div>
+        </div>
+      </section>
+
       <section id="page-stats" class="screen page" hidden aria-labelledby="stats-title">
         <header class="page-bar">
           <button class="back-btn" type="button" data-back data-i18n-aria="a11y.back" aria-label="Geri">
