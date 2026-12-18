@@ -57,6 +57,15 @@
         gap: 12px;
         margin: 16px 0 0;
       }
+      .removal {
+        flex-wrap: wrap;
+        gap: 4px 16px;
+        font-size: 14px;
+      }
+      .callout a {
+        color: var(--accent);
+        overflow-wrap: anywhere;
+      }
       .lang a {
         color: var(--accent);
         font-weight: 700;
@@ -82,6 +91,7 @@
       <h1>Gravfall</h1>
       <p class="meta">Uygulama / App / Приложение: Gravfall (<code>com.gravfall.game</code>) · Sürüm / Version / Версия 1.7.0 · Geliştirici / Developer / Разработчик: Süleyman Askeroğlu · Yürürlük / Effective / Действует с: 18 Aralık 2026 / December 18, 2026 / 18 декабря 2026</p>
       <nav class="lang"><a href="#tr">Türkçe</a><a href="#en">English</a><a href="#ru">Русский</a></nav>
+      <nav class="lang removal"><a lang="tr" href="#delete-tr">Hesap ve veri silme</a><a lang="en" href="#delete-en">Delete account and data</a><a lang="ru" href="#delete-ru">Удаление аккаунта и данных</a></nav>
 
       <section id="tr" lang="tr">
         <h2>Gizlilik Politikası</h2>
@@ -98,7 +108,9 @@
         </ul>
         <p>Herkese açık listede sıralaman, rastgele oyuncu kimliğin, takma adın, puanın ve paylaştığın profil ayrıntıları yer alır. Gizli anahtarın ve hamle kaydın listede görünmez. Doğrulama için gönderilen zor mod oyunlarından yalnızca en iyi geçerli skor ve o oyunun hamleleri saklanır.</p>
         <p><b>Amaç:</b> yalnızca tabloyu göstermek ve sahte skorları engellemek. Bu veriler satılmaz veya reklam için kullanılmaz. Herkese açık alanlar yukarıda listelenmiştir. <b>Yer:</b> geliştiricinin InterServer'dan kiraladığı, ABD'deki sunucu (gravfall.klausmedya.com); bağlantı HTTPS ile şifrelidir. <b>Süre:</b> tablodan çıkana kadar saklanır. Sunucu kayıtlarında IP adresin en fazla 30 gün tutulur ve yalnızca kötüye kullanımı önlemek için kullanılır. <b>Silme:</b> Ayarlar › Skor tablosu › "Skor tablosundan çık" takma adını, rekorunu ve bildirimlerini etkin veritabanından hemen siler; aşağıdaki e-posta adresine yazarak da silinmesini isteyebilirsin. Takma adını Ayarlar'dan iki kez ücretsiz değiştirebilirsin; uygunsuz adlar sıfırlanır, kuralları çiğneyen oyuncular tablodan çıkarılabilir.</p>
-        <p>Tablodan ayrıldığında oyuncu kaydın ve paylaştığın profil etkin veritabanından silinir. Otomatik yedeklerde en son yedi kopya tutulur. Sürüm geçişleri için alınan ayrı yedeklerde eski kayıtlar yedek kaldırılana kadar kalabilir. Yedekler sıralamada kullanılmaz. Uygulamaya erişemiyorsan silme talebini 8. bölümdeki e-posta adresine iletebilirsin. Gizli anahtarını veya ödeme bilgilerini gönderme.</p>
+        <h3 id="delete-tr">Hesap ve veri silme</h3>
+        <div class="callout">Gravfall’da Ayarlar › Skor tablosu › Skor tablosundan çık yolunu izle ve onayla. Takma adın, rekorun, kayıtlı hamlelerin, profilin ve bildirimlerin silinir. Yalnızca profil ayrıntılarını kaldırmak için Profilimi gizle seçeneğini kullan. Uygulamayı açmadan silme talebi göndermek için hesabındaki takma adı ve oyun dilini belirterek şu adrese yazabilirsin <a href="mailto:suleymanaskeroglu01@gmail.com?subject=Gravfall%20-%20Hesap%20ve%20veri%20silme">suleymanaskeroglu01@gmail.com</a>.</div>
+        <p>Tablodan ayrıldığında oyuncu kaydın ve paylaştığın profil etkin veritabanından silinir. Otomatik yedeklerde en son yedi kopya tutulur. Sürüm geçişleri için alınan ayrı yedeklerde eski kayıtlar yedek kaldırılana kadar kalabilir. Yedekler sıralamada kullanılmaz. Gizli anahtarını veya ödeme bilgilerini gönderme.</p>
         <h3>2. Cihazında saklanan veriler</h3>
         <p>Oyunun çalışması için aşağıdaki bilgiler <b>yalnızca cihazında</b>, uygulamanın yerel depolamasında (WebView localStorage) tutulur:</p>
         <ul>
@@ -147,7 +159,9 @@
         </ul>
         <p>The public leaderboard lists your rank, random player ID, nickname, score and any shared profile details. It does not display your secret key or moves. Of the Hard mode games submitted for verification, only the best valid score and the moves from that game are retained.</p>
         <p><b>Purpose:</b> only to show the leaderboard and block fake scores. We do not sell this data or use it for advertising. Public fields are listed above. <b>Location:</b> a server rented by the developer from InterServer in the USA (gravfall.klausmedya.com); the connection is encrypted with HTTPS. <b>Retention:</b> kept until you leave the leaderboard. Server logs keep your IP address for at most 30 days, only to prevent abuse. <b>Deletion:</b> Settings › Leaderboard › "Leave the leaderboard" immediately deletes your nickname, record and reports from the active database; you can also request deletion by email at the address below. You can change your nickname twice for free in Settings; inappropriate names are reset and players who break the rules may be removed.</p>
-        <p>Leaving removes your player record and shared profile from the active database. Automated backups retain the seven most recent copies. Separate backups made during upgrades may contain earlier records until those backups are removed. Backups are not used to display the leaderboard. If you no longer have access to the app, request deletion by email using the address in section 8. Do not send your secret key or payment details.</p>
+        <h3 id="delete-en">Delete account and data</h3>
+        <div class="callout">In Gravfall, go to Settings › Leaderboard › Leave the leaderboard and confirm. This removes your nickname, best score, saved moves, profile and reports. To remove only your profile details, choose Hide my profile. To request deletion without opening the app, email your nickname and game language to <a href="mailto:suleymanaskeroglu01@gmail.com?subject=Gravfall%20-%20Delete%20account%20and%20data">suleymanaskeroglu01@gmail.com</a>.</div>
+        <p>Leaving removes your player record and shared profile from the active database. Automated backups retain the seven most recent copies. Separate backups made during upgrades may contain earlier records until those backups are removed. Backups are not used to display the leaderboard. Do not send your secret key or payment details.</p>
         <h3>2. Data stored on your device</h3>
         <p>To make the game work, the following is kept <b>only on your device</b>, in the app's local storage (WebView localStorage):</p>
         <ul>
@@ -196,7 +210,9 @@
         </ul>
         <p>В открытой таблице видны место, случайный идентификатор игрока, ник, результат и данные профиля, которыми вы поделились. Секретный ключ и ходы не публикуются. Из игр на сложном уровне, отправленных на проверку, сохраняются только лучший подтверждённый результат и ходы этой игры.</p>
         <p><b>Цель:</b> только показ таблицы и защита от поддельных результатов. Мы не продаём данные и не используем их для рекламы. Открытые поля перечислены выше. <b>Где:</b> сервер, арендованный разработчиком у InterServer в США (gravfall.klausmedya.com); соединение зашифровано HTTPS. <b>Срок:</b> до вашего выхода из таблицы. В журналах сервера IP-адрес хранится не более 30 дней и используется только для защиты от злоупотреблений. <b>Удаление:</b> Настройки › Таблица рекордов › «Выйти из таблицы» сразу удаляет ник, рекорд и жалобы из действующей базы данных; также можно запросить удаление по e-mail, указанному ниже. Ник можно бесплатно сменить дважды в настройках; неприемлемые имена сбрасываются, нарушителей могут удалить из таблицы.</p>
-        <p>При выходе из таблицы запись игрока и опубликованный профиль удаляются из действующей базы данных. Сохраняются семь последних автоматических резервных копий. В отдельных копиях, созданных при обновлении, старые записи могут оставаться до удаления этих копий. Резервные копии не используются для отображения таблицы. Если у вас нет доступа к приложению, отправьте запрос на удаление по адресу из раздела 8. Не сообщайте секретный ключ и платёжные данные.</p>
+        <h3 id="delete-ru">Удаление аккаунта и данных</h3>
+        <div class="callout">В Gravfall откройте Настройки › Таблица рекордов › Выйти из таблицы и подтвердите выход. Удаляются ник, рекорд, сохранённые ходы, профиль и жалобы. Чтобы удалить только данные профиля, скройте его в настройках таблицы. Чтобы запросить удаление без запуска игры, отправьте свой ник и язык игры по адресу <a href="mailto:suleymanaskeroglu01@gmail.com?subject=Gravfall%20-%20%D0%A3%D0%B4%D0%B0%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B0%D0%BA%D0%BA%D0%B0%D1%83%D0%BD%D1%82%D0%B0%20%D0%B8%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85">suleymanaskeroglu01@gmail.com</a>.</div>
+        <p>При выходе из таблицы запись игрока и опубликованный профиль удаляются из действующей базы данных. Сохраняются семь последних автоматических резервных копий. В отдельных копиях, созданных при обновлении, старые записи могут оставаться до удаления этих копий. Резервные копии не используются для отображения таблицы. Не сообщайте секретный ключ и платёжные данные.</p>
         <h3>2. Данные, хранящиеся на устройстве</h3>
         <p>Для работы игры следующие сведения хранятся <b>только на вашем устройстве</b>, в локальном хранилище приложения (WebView localStorage):</p>
         <ul>
